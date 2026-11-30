@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import CallToAction from '../components/CallToAction.astro';
+import { href, bookHref } from '../site.js';
+---
+<Base current="services" title="AI consulting and training packages · Vistalytics" description="Fixed-price AI Roadmap, AI Starting Point and team AI training in Copilot, ChatGPT, Claude and Gemini. See what's included and what it costs.">
+  <section class="page-head"><div class="in">
+    <span class="eyebrow">Services</span>
+    <h1>Clear scope. Fixed prices. Results you can see.</h1>
+    <p>Every engagement starts with how your team actually works, not with a tool. Pick the package that matches where you are today. If you're not sure, the free call is the place to work that out.</p>
+  </div></section>
+
+  <section style="padding-top:0"><div class="in">
+    <div class="sec-head"><span class="eyebrow">At a glance</span><h2>Four packages, plus build support when you need it.</h2></div>
+    <div class="table-wrap">
+      <table class="glance">
+        <thead><tr><th>Package</th><th>Best for</th><th>Timeframe</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td><a href="#starting-point">AI Starting Point</a></td><td>Leaders who want a quick, honest view of where AI fits</td><td>Half day</td><td class="num">From $2,500</td></tr>
+          <tr><td><a href="#roadmap">AI Roadmap</a></td><td>Businesses ready to commit to a plan and invest with confidence</td><td>3 to 6 weeks</td><td class="num">From $12,000</td></tr>
+          <tr><td><a href="#essentials">Team AI Essentials</a></td><td>A team that has the tools but isn't using them well</td><td>Half day</td><td class="num">From $2,000</td></tr>
+          <tr><td><a href="#ai-at-work">AI at Work Program</a></td><td>Building lasting capability across several roles</td><td>2 to 6 weeks</td><td class="num">From $6,000</td></tr>
+          <tr><td><a href="#build">Build support</a></td><td>Delivering a first solution once the roadmap is agreed</td><td>Scoped to suit</td><td class="num">Fixed quote</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fineprint">Prices are in Australian dollars.</p>
+  </div></section>
+
+  <section class="band" id="consulting"><div class="in">
+    <div class="group-intro"><span class="eyebrow">Data and AI Consulting</span><h2 style="margin-top:14px">Know where AI will pay back first.</h2><p>Most small and medium businesses don't need an AI strategy deck. They need to know which three or four changes will free up the most time, what each will take and what could go wrong. That's what our consulting gives you.</p></div>
+    <div class="pkgs">
+      <article class="pkg" id="starting-point">
+        <h3>AI Starting Point</h3>
+        <div class="meta"><span>Half day</span><b>From $2,500</b></div>
+        <p>A focused workshop with you and your leadership team. We talk through where time goes today, test a few ideas against your real work and leave you with your top three opportunities.</p>
+        <h4>You get</h4>
+        <ul class="ticks">
+          <li>A facilitated half-day workshop, in person or online</li>
+          <li>Your top three AI opportunities, each with a rough sense of value and effort</li>
+          <li>A short written summary and suggested next steps</li>
+        </ul>
+        <p class="fit"><b>Good fit if</b> you're curious about AI but don't know where to start yet, or you want an outside view before committing budget.</p>
+      </article>
+      <article class="pkg feature" id="roadmap">
+        <span class="badge">Core engagement</span>
+        <h3>AI Roadmap</h3>
+        <div class="meta"><span>3 to 6 weeks</span><b>From $12,000</b></div>
+        <p>We assess how ready your data, systems and people are, map the workflows that eat the most time, then rank every opportunity by value, effort and risk. You finish with a plan your team can start on straight away.</p>
+        <h4>You get</h4>
+        <ul class="ticks">
+          <li>An AI readiness assessment covering data, tools, skills and policy</li>
+          <li>A workflow assessment showing where the hours go</li>
+          <li>A ranked list of priority use cases, with expected time saved and effort to deliver</li>
+          <li>A sequenced 90-day roadmap, with quick wins up front</li>
+          <li>Simple guardrails for safe use: what's fine, what needs care and what's off limits</li>
+          <li>A presentation to your leadership team or board</li>
+        </ul>
+        <p class="fit"><b>Good fit if</b> you have budget to invest in AI and want to put it where it will pay back first. The timeframe and investment depend on how many teams and workflows are in scope.</p>
+      </article>
+    </div>
+  </div></section>
+
+  <section id="training"><div class="in">
+    <div class="group-intro"><span class="eyebrow">AI Training</span><h2 style="margin-top:14px">Licences don't change how people work. Practice does.</h2><p>Our sessions use your team's own tasks, so people leave with prompts and habits they'll use the next morning. We train in Microsoft Copilot, ChatGPT, Claude and Gemini.</p></div>
+    <div class="pkgs">
+      <article class="pkg" id="essentials">
+        <h3>Team AI Essentials</h3>
+        <div class="meta"><span>Half day</span><span>Up to 15 people</span><span>One tool</span><b>From $2,000</b></div>
+        <p>A hands-on session that takes a team from occasional use to everyday confidence in a tool.</p>
+        <h4>You get</h4>
+        <ul class="ticks">
+          <li>A practical session built around your team's real tasks</li>
+          <li>Safe-use basics: what to share, what to keep out and how to check outputs</li>
+          <li>A prompt guide your team can keep using afterwards</li>
+        </ul>
+        <p class="fit"><b>Good fit if</b> you've rolled out a tool and adoption has stalled.</p>
+      </article>
+      <article class="pkg" id="ai-at-work">
+        <h3>AI at Work Program</h3>
+        <div class="meta"><span>Three sessions over 2 to 6 weeks</span><b>From $6,000</b></div>
+        <p>A short program that builds habits that last. Each session is tailored to a role or function, and we set practice between sessions so the new ways of working stick.</p>
+        <h4>You get</h4>
+        <ul class="ticks">
+          <li>Three role-based sessions, for example finance, operations and client-facing teams</li>
+          <li>Practice tasks between sessions, reviewed together</li>
+          <li>A shared prompt library for your business</li>
+          <li>A simple usage check at the end, so you can see what changed</li>
+        </ul>
+        <p class="fit"><b>Good fit if</b> you want AI to become part of how the whole business works, rather than something only a few early adopters use.</p>
+      </article>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0" id="build"><div class="in">
+    <div class="build"><span class="ic">+</span><p><b>Build support, by arrangement.</b> Some priorities on your roadmap will need more than training. Where it makes sense, we can scope and deliver a first solution with you at a fixed quote, often alongside a trusted specialist partner. If that isn't the right fit, we'll help you choose a provider, review their proposal and stay on as your independent adviser. We only offer this once a roadmap is agreed, so any build is tied to a clear business case.</p><a class="link" href={bookHref()}>Talk it through <span class="arrow">→</span></a></div>
+  </div></section>
+
+  <section class="band"><div class="in">
+    <div class="sec-head"><span class="eyebrow">Common questions</span><h2>What people usually ask us.</h2></div>
+    <div class="faq">
+      <details><summary>Do we need clean data before we start?</summary><p>No. Part of the AI Roadmap is working out what your data can support today and what's worth fixing. Plenty of early wins need very little data work.</p></details>
+      <details><summary>Which AI tools do you recommend?</summary><p>Usually the ones you already pay for. We're independent and don't resell software, so our advice follows what suits your work.</p></details>
+      <details><summary>Can we start with training and do the roadmap later?</summary><p>Yes. Many clients start with training to build confidence, then move to a roadmap once the team can see what's possible.</p></details>
+      <details><summary>What happens after the roadmap?</summary><p>You can run it yourselves, bring us back for training or build support, or do a mix of both. There's no lock-in.</p></details>
+      <details><summary>Do you work with regulated businesses?</summary><p>Yes. Shaji has delivered data and AI work in both regulated and unregulated industries, including financial services, insurance and healthcare, so privacy and governance are built in from the start.</p></details>
+    </div>
+  </div></section>
+
+  <CallToAction spaced heading="Not sure which package fits?" body="Book a free 30-minute call. We'll recommend a starting point, even if that means a smaller engagement." />
+</Base>

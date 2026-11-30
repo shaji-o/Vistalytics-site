@@ -1,0 +1,39 @@
+---
+// The two case studies. "detail" shows the longer challenge / what we did / result version.
+const { detail = false } = Astro.props;
+---
+<div class="cases">
+  <article class="case">
+    <div class="hd"><span class="sector">Medical research</span><div class="big">97.5% faster<small>Medical research reporting cut from 40 hours to 1 hour</small></div></div>
+    <div class="bd">
+      <h3>Getting real value from ChatGPT Enterprise in a medical research organisation</h3>
+      {detail ? (
+        <Fragment>
+          <p><b>The challenge.</b> The organisation had rolled out ChatGPT Enterprise, but the returns were slow to show up. Its teams wrote long, document-heavy research reports, and most of the effort still went into drafting and checking by hand.</p>
+          <p><b>What we did.</b> We looked at the most document-heavy workflows and ranked them by value and effort. Then we designed and built AI agents inside the existing ChatGPT Enterprise environment, so nothing new had to be bought or approved.</p>
+          <p><b>The result.</b> One recurring research report went from around 40 hours of effort to about an hour. The team now has a pattern it can reuse for other reporting work.</p>
+        </Fragment>
+      ) : (
+        <p>The licences were in place but the returns weren't. We assessed document-heavy workflows, ranked them by value, then built custom GPTs and agents inside the existing environment.</p>
+      )}
+      <div class="chips"><span>Workflow assessment</span><span>Use case prioritisation</span><span>Custom AI agents</span></div>
+    </div>
+  </article>
+  <article class="case">
+    <div class="hd"><span class="sector">Insurance · Asia-Pacific</span><div class="big">300+ trained<small>35% more AI tool use in two weeks, up to 50% productivity gains</small></div></div>
+    <div class="bd">
+      <h3>An AI Centre of Enablement (CoE) for responsible adoption at scale</h3>
+      {detail ? (
+        <Fragment>
+          <p><b>The challenge.</b> An insurer's teams were trying out AI tools, but there were no shared guardrails, no way to decide which ideas to back and big gaps in skill. As a result, business impact was limited.</p>
+          <p><b>What we did.</b> We set up an AI Centre of Enablement covering governance, a use case intake and prioritisation process, and AI literacy programs for underwriting, claims, risk, finance and other teams.</p>
+          <p><b>The result.</b> More than 300 people were trained. AI tool use rose 35% within two weeks, and selected use cases delivered productivity gains of up to 50%.</p>
+        </Fragment>
+      ) : (
+        <p>Teams were experimenting without guardrails. We set up governance, a use case intake and prioritisation process, and AI literacy programs for underwriting, claims, risk and other teams.</p>
+      )}
+      <div class="chips"><span>AI governance</span><span>Operating model</span><span>AI literacy</span></div>
+    </div>
+  </article>
+</div>
+<p class="note">Engagements led by Shaji in previous roles.</p>

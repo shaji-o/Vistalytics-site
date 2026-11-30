@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import Cases from '../components/Cases.astro';
+import CallToAction from '../components/CallToAction.astro';
+import { SITE, asset } from '../site.js';
+---
+<Base current="about" title="About Vistalytics and Shaji Obeidullah" description="20+ years of data and AI experience, now focused on helping small to medium businesses get real results from AI. See our selected work.">
+  <section class="page-head"><div class="in">
+    <span class="eyebrow">About Vistalytics</span>
+    <h1>Practical AI advice from someone who has done it at scale.</h1>
+    <p>Vistalytics helps small to medium businesses turn AI from something a few people dabble in into something the whole business benefits from. You get big-organisation experience without the big-firm price tag or the hundred-page report.</p>
+  </div></section>
+
+  <section class="band"><div class="in"><div class="prose">
+    <span class="eyebrow">Why Vistalytics exists</span>
+    <h2 style="margin-top:14px">Smaller businesses face the same AI questions with a fraction of the budget.</h2>
+    <p>Large organisations have spent heavily on AI governance, training and delivery teams over the past few years. Smaller businesses are asking the same questions with far less time and money. Most end up choosing between a tool vendor with something to sell and a consultancy that doesn't return their calls.</p>
+    <p>Vistalytics sits in between. We give you senior, independent advice, a clear plan and a team that knows how to use the tools, at a fixed price you can budget for.</p>
+  </div></div></section>
+
+  <section class="about"><div class="in">
+    <img class="portrait" src={asset('shaji-headshot.jpg')} alt="Shaji Obeidullah, founder of Vistalytics" width="421" height="421">
+    <div>
+      <span class="eyebrow">Meet Shaji</span>
+      <h2>Shaji Obeidullah, Founder and Principal Adviser</h2>
+      <p>Shaji has spent more than twenty years helping organisations get real value from data, analytics and AI, across financial services, insurance, aviation, retail and healthcare.</p>
+      <p>His work has spanned regulated and unregulated industries, consulting, enterprise transformation and customer experience. Most recently he has set up AI CoEs, led workflow uplift programs and trained hundreds of people to use AI safely and well.</p>
+      <p>Along the way he noticed something. The businesses that get the most from AI aren't the ones with the biggest budgets. They start with the right problem, bring their people along and move quickly. Vistalytics was founded to bring that approach to growing businesses.</p>
+      <div class="creds"><span>AI strategy</span><span>AI governance</span><span>Workflow uplift</span><span>AI literacy</span><span>Regulated industries</span></div>
+      <a class="link" href={SITE.linkedin} target="_blank" rel="noopener">Connect on LinkedIn <span class="arrow">→</span></a>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="in">
+    <div class="sec-head"><span class="eyebrow">What makes us different</span><h2>Built for businesses that need results, not reports.</h2></div>
+    <div class="diffs">
+      <div class="diff"><h3>20+ years of data-driven delivery</h3><p>Experience across regulated and unregulated industries means we know what good governance looks like, and when it's overkill.</p></div>
+      <div class="diff"><h3>Speed to value</h3><p>A roadmap in 3 to 6 weeks and training that changes habits within days. You see progress before you're asked to commit to more.</p></div>
+      <div class="diff"><h3>Focused on the work that eats your time</h3><p>We start with the workflows that cost your team the most hours, and you get a prioritised plan instead of a list of interesting ideas.</p></div>
+      <div class="diff"><h3>Capability that stays with you</h3><p>We build skills and confidence inside your team, so you aren't dependent on us once the engagement ends.</p></div>
+    </div>
+  </div></section>
+
+  <section><div class="in">
+    <div class="sec-head"><span class="eyebrow">How we work with you</span><h2>Straightforward, from the first call.</h2></div>
+    <div class="principles">
+      <div><h3>Plain English</h3><p>We skip the jargon and the hundred-page reports. Every output is something your team can act on.</p></div>
+      <div><h3>Fixed prices</h3><p>You'll know the cost before we start, and we agree the scope in writing.</p></div>
+      <div><h3>Independent advice</h3><p>We recommend what fits your business, which is often the tools you already pay for.</p></div>
+      <div><h3>Safe by design</h3><p>Every engagement includes simple guardrails for privacy, accuracy and security.</p></div>
+    </div>
+  </div></section>
+
+  <section class="work story" id="work" style="scroll-margin-top:72px"><div class="in">
+    <div class="sec-head"><span class="eyebrow">Selected work</span><h2>Real workflows. Measurable results.</h2><p>Two engagements Shaji led in previous roles, both in regulated industries where accuracy, privacy and governance matter. The same approach, scaled to fit, sits behind every Vistalytics engagement.</p></div>
+    <Cases detail />
+  </div></section>
+
+  <CallToAction spaced heading="Let's see where AI fits in your business." body="Book a free 30-minute call with Shaji. There's no pitch deck, just a practical conversation about where your team's time goes." />
+</Base>

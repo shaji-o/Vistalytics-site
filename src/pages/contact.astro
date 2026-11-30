@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, href } from '../site.js';
+const cal = SITE.calendlyUrl;
+const calSrc = cal ? `${cal}${cal.includes('?') ? '&' : '?'}hide_gdpr_banner=1&primary_color=13283d` : '';
+---
+<Base current="contact" title="Book a free 30-minute call · Vistalytics" description="Talk to Shaji about where your team's time goes and where AI can help. Free, no obligation, with a clear next step.">
+  <section class="page-head"><div class="in">
+    <span class="eyebrow">Book a call</span>
+    <h1>Let's talk about where your team's time goes.</h1>
+    <p>A free 30-minute call with Shaji, with no sales pitch and no obligation. You'll come away with a clearer view of where AI could help, even if we're not the right fit.</p>
+  </div></section>
+
+  <section style="padding-top:0" id="book"><div class="in contact-grid">
+    <div>
+      <h2 style="font-size:1.6rem;margin-bottom:22px">What to expect</h2>
+      <ol class="expect">
+        <li><div><b>Pick a time</b><span>Choose a slot that suits you.</span></div></li>
+        <li><div><b>Tell us a little</b><span>About your business and what prompted you to get in touch.</span></div></li>
+        <li><div><b>Talk it through</b><span>We'll cover your goals, where the hours go and what has worked or stalled so far.</span></div></li>
+        <li><div><b>Get a clear next step</b><span>If there's a fit, we'll recommend a package and send an initial fixed-price proposal within two business days.</span></div></li>
+      </ol>
+      <div class="reach">
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        <a href={SITE.linkedin} target="_blank" rel="noopener">LinkedIn →</a>
+      </div>
+    </div>
+    <div class="cal">
+      {calSrc ? (
+        <iframe src={calSrc} title="Book a 30-minute call with Shaji" loading="lazy"></iframe>
+      ) : (
+        <div class="cal-empty">
+          <span class="eyebrow">Online booking</span>
+          <h3>The booking calendar goes here.</h3>
+          <p>Until it's live, email us with a couple of times that suit and we'll send an invite.</p>
+          <a class="btn btn-primary" href={`mailto:${SITE.email}?subject=Book%20a%2030-minute%20call`}>Email to book <span class="arrow">→</span></a>
+        </div>
+      )}
+    </div>
+  </div></section>
+
+  <section class="band" id="message"><div class="in contact-grid">
+    <div>
+      <span class="eyebrow">Prefer to send a message?</span>
+      <h2 style="margin-top:14px">Tell us what you're working on.</h2>
+      <p style="color:var(--soft);margin-top:14px">Not ready to pick a time? Send a note and Shaji will reply within one business day.</p>
+    </div>
+    <form class="form" id="enquiry" action={SITE.formEndpoint || undefined} method="post" data-email={SITE.email}>
+      <div class="row">
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Work email<input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <div class="row">
+        <label>Business name<input name="business" autocomplete="organization" required></label>
+        <label><span>Phone <small>(optional)</small></span><input name="phone" type="tel" autocomplete="tel"></label>
+      </div>
+      <label><span>What would you like help with?</span>
+        <select name="interest">
+          <option>AI Roadmap</option>
+          <option>AI Training</option>
+          <option>Build support</option>
+          <option selected>Not sure yet</option>
+        </select>
+      </label>
+      <label><span>Tell us a bit more <small>(optional)</small></span><textarea name="message"></textarea></label>
+      <button class="btn btn-primary" type="submit">Send message <span class="arrow">→</span></button>
+      <p class="form-done" role="status">Thanks for getting in touch. Shaji will reply within one business day.</p>
+      <p class="privacy">We'll only use your details to respond to your enquiry. See our <a href={href('privacy')}>Privacy Policy</a>.</p>
+    </form>
+  </div></section>
+
+  <div class="in"><div class="strip"><span>Fixed prices</span><span>No lock-in</span><span>Independent advice</span></div></div>
+</Base>
+
+<script>
+  const form = document.getElementById('enquiry');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const done = form.querySelector('.form-done');
+    const endpoint = form.getAttribute('action');
+    if (endpoint) {
+      try {
+        const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (res.ok) { form.reset(); done.style.display = 'block'; return; }
+      } catch (err) { /* fall through to email */ }
+    }
+    // No form service set up yet: open an email with the details filled in.
+    const body = [...data.entries()].map(([k, v]) => `${k}: ${v}`).join('\n');
+    window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(body)}`;
+  });
+</script>

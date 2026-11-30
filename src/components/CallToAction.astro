@@ -1,0 +1,8 @@
+---
+import { bookHref } from '../site.js';
+const { heading, body, button = 'Book a call', spaced = false } = Astro.props;
+---
+<section class="cta" style={spaced ? "padding-top:96px" : undefined}><div class="in"><div class="box">
+  <div><h2>{heading}</h2><p>{body}</p></div>
+  <a class="btn btn-brass" href={bookHref()}>{button} <span class="arrow">→</span></a>
+</div></div></section>

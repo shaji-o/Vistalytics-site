@@ -1,0 +1,25 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { SITE } from '../site.js';
+---
+<Legal title="Privacy Policy · Vistalytics" description="How Vistalytics collects, uses and protects your personal information." heading="Privacy Policy">
+  <p>Vistalytics (ABN {SITE.abn}) respects your privacy. This policy explains what personal information we collect through this website, why we collect it and what we do with it.</p>
+  <h2>What we collect</h2>
+  <p>We collect the details you give us when you book a call, send a message or email us. That's usually your name, work email, business name, phone number and anything you choose to tell us about your business. The website also collects basic, anonymous usage data, such as pages visited and the type of device used, so we can see what's working.</p>
+  <h2>Why we collect it</h2>
+  <p>We use your details to reply to you, arrange and hold calls, prepare proposals and deliver the work you engage us for. If you've asked for updates, we may send you one now and then. You can unsubscribe at any time.</p>
+  <h2>Who we share it with</h2>
+  <p>We don't sell or rent your information. We use a small number of trusted services to run the business, such as our booking tool (Calendly), email provider and website host. They only handle your information to provide those services to us. We'll disclose information if the law requires it.</p>
+  <h2>Client information</h2>
+  <p>Anything you share with us during an engagement is treated as confidential and handled under the terms of your proposal or agreement.</p>
+  <h2>Storage and security</h2>
+  <p>We store information with reputable cloud providers, some of which may hold data outside Australia. We take reasonable steps to protect it from misuse, loss and unauthorised access.</p>
+  <h2>Your choices</h2>
+  <p>You can ask to see the personal information we hold about you, or ask us to correct or delete it. Email us and we'll respond within 30 days.</p>
+  <h2>Our obligations</h2>
+  <p>We aim to handle personal information in line with the Australian Privacy Principles in the Privacy Act 1988 (Cth).</p>
+  <h2>Questions or complaints</h2>
+  <p>Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. If you're not happy with our response, you can contact the Office of the Australian Information Commissioner at <a href="https://www.oaic.gov.au" rel="noopener">oaic.gov.au</a>.</p>
+  <h2>Changes</h2>
+  <p>We may update this policy from time to time. The latest version will always be on this page.</p>
+</Legal>

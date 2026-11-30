@@ -1,0 +1,29 @@
+---
+import Legal from '../layouts/Legal.astro';
+import { SITE, href } from '../site.js';
+---
+<Legal title="Terms of Use · Vistalytics" description="The terms that apply when you use the Vistalytics website." heading="Terms of Use">
+  <p>By using this website, you agree to these terms. If you don't agree, please don't use the site.</p>
+  <h2>About this site</h2>
+  <p>This website is run by Vistalytics (ABN {SITE.abn}). It describes our services and how to get in touch.</p>
+  <h2>General information only</h2>
+  <p>The content on this site is general in nature. It isn't advice for your particular business, and you shouldn't rely on it as such. Any advice we give is set out in a proposal or engagement agreement.</p>
+  <h2>Prices and services</h2>
+  <p>Prices on this site are starting points. Your final scope and price are confirmed in a written proposal. We may change our services or prices at any time.</p>
+  <h2>Results</h2>
+  <p>Case studies describe outcomes from past work. Every business is different, so we can't promise the same results for yours.</p>
+  <h2>Our content</h2>
+  <p>The text, logo, design and other material on this site belong to Vistalytics unless stated otherwise. You're welcome to share links to our pages, but please don't copy or reuse our content without permission.</p>
+  <h2>Links to other sites</h2>
+  <p>We may link to other websites. We're not responsible for their content or how they handle your information.</p>
+  <h2>Liability</h2>
+  <p>We work hard to keep this site accurate and available, but we can't guarantee it will always be error-free or online. To the extent the law allows, we're not liable for any loss arising from your use of this site. Nothing in these terms limits your rights under the Australian Consumer Law.</p>
+  <h2>Privacy</h2>
+  <p>Our <a href={href('privacy')}>Privacy Policy</a> explains how we handle your personal information.</p>
+  <h2>Governing law</h2>
+  <p>These terms are governed by the laws of New South Wales, Australia.</p>
+  <h2>Changes</h2>
+  <p>We may update these terms from time to time. The latest version will always be on this page.</p>
+  <h2>Contact</h2>
+  <p>Questions about these terms? Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+</Legal>

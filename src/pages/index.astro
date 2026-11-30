@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import Cases from '../components/Cases.astro';
+import CallToAction from '../components/CallToAction.astro';
+import { href, asset, bookHref } from '../site.js';
+---
+<Base title="Vistalytics · Practical AI for growing businesses" description="Data and AI advisory for small to medium businesses. Find the workflows worth fixing, get a clear roadmap and train your team. Fixed prices.">
+  <section class="hero"><div class="in">
+    <div>
+      <span class="eyebrow">Data and AI advisory</span>
+      <h1>Give your team back the hours AI should already be&nbsp;saving.</h1>
+      <p class="lead">We find the workflows worth fixing first, build a clear roadmap and train your people to make it stick. Practical AI for small to medium businesses.</p>
+      <div class="ctas"><a class="btn btn-primary" href={bookHref()}>Book a 30-minute call <span class="arrow">→</span></a><a class="btn btn-line" href={href('services')}>See packages</a></div>
+      <div class="assure"><span>Fixed prices</span><span>Roadmap in 3 to 6 weeks</span><span>No lock-in</span></div>
+    </div>
+    <div class="panel" aria-label="Example of a workflow assessment">
+      <div class="panel-top"><span>Sample <b>workflow assessment</b></span><span>Hours per month</span></div>
+      <div class="panel-body">
+        <div class="opp top"><span class="name">Monthly client reporting<span class="tag">Start here</span></span><span class="hrs">40 → 4</span><span class="bar"><i style="width:92%"></i></span></div>
+        <div class="opp top"><span class="name">Proposal and tender drafting</span><span class="hrs">28 → 10</span><span class="bar"><i style="width:68%"></i></span></div>
+        <div class="opp"><span class="name">Inbox triage and follow-ups</span><span class="hrs">22 → 12</span><span class="bar"><i style="width:48%"></i></span></div>
+        <div class="opp"><span class="name">Meeting notes and actions</span><span class="hrs">15 → 5</span><span class="bar"><i style="width:40%"></i></span></div>
+      </div>
+      <div class="panel-foot">Every opportunity is ranked by value against effort, so you know exactly where to start.</div>
+    </div>
+  </div></section>
+
+  <div class="proof"><div class="in">
+    <div><b>20<em>+</em></b><span>years delivering data and AI solutions</span></div>
+    <div><b>40 → 1</b><span>hours for one medical research report after AI uplift</span></div>
+    <div><b>500<em>+</em></b><span>people trained in AI literacy and prompting</span></div>
+    <div><b>35<em>%</em></b><span>lift in enterprise AI tool use within two weeks</span></div>
+    <p class="src">Results from engagements Shaji led before founding Vistalytics.</p>
+  </div></div>
+
+  <section class="problem"><div class="in">
+    <div class="sec-head"><span class="eyebrow">Sound familiar?</span><h2>You know AI matters. Turning it into results is the hard part.</h2><p>Most leaders we meet are somewhere between curious and stuck, and not sure where to focus. That's exactly where we start.</p></div>
+    <div class="grid">
+      <div class="quote"><p>"A few of us use ChatGPT, but there's no plan and no policy."</p><small>Owner, accounting practice</small></div>
+      <div class="quote"><p>"We bought Copilot licences. Six months on, most people barely open it."</p><small>COO, professional services firm</small></div>
+      <div class="quote"><p>"The board keeps asking what our AI strategy is. I need a straight answer."</p><small>CEO, financial services business</small></div>
+    </div>
+    <p class="note">What we hear from business leaders.</p>
+  </div></section>
+
+  <section class="method"><div class="in">
+    <div class="sec-head"><span class="eyebrow">How we work</span><h2>Start with the work, then the technology.</h2><p>Three steps, each with a clear output, so you can see value before you commit to more.</p></div>
+    <div class="steps">
+      <div class="step"><span class="n">STEP 1</span><h3>Assess</h3><p>We look at how work actually gets done, where the hours go and how ready your data and people are.</p><div class="out">You get: a map of your time-heavy workflows</div></div>
+      <div class="step"><span class="n">STEP 2</span><h3>Prioritise</h3><p>We rank each AI opportunity by value, effort and risk, then sequence them into a realistic plan.</p><div class="out">You get: a ranked 90-day roadmap</div></div>
+      <div class="step"><span class="n">STEP 3</span><h3>Enable</h3><p>We train your people on the tools you already pay for, set simple guardrails and support the first build where it fits.</p><div class="out">You get: a confident team and early wins</div></div>
+    </div>
+  </div></section>
+
+  <section id="services"><div class="in">
+    <div class="sec-head"><span class="eyebrow">Services</span><h2>Fixed-price packages. You'll know the cost before we start.</h2></div>
+    <div class="svcs">
+      <div class="svc"><h3>Data and AI Consulting</h3><p>AI readiness, a workflow assessment, priority use cases and a roadmap you can act on.</p>
+        <ul class="pk">
+          <li><strong>AI Starting Point</strong><span>Half-day workshop and your top opportunities</span><em>from $2,500</em></li>
+          <li><strong>AI Roadmap</strong><span>Readiness, workflow assessment and a ranked roadmap · 3 to 6 weeks</span><em>from $12,000</em></li>
+        </ul><a class="link" href={href('services', 'consulting')}>Compare consulting packages <span class="arrow">→</span></a></div>
+      <div class="svc"><h3>AI Training</h3><p>Hands-on sessions in Copilot, ChatGPT, Claude or Gemini, built around your team's real tasks.</p>
+        <ul class="pk">
+          <li><strong>Team AI Essentials</strong><span>Half day · up to 15 people · one tool</span><em>from $2,000</em></li>
+          <li><strong>AI at Work Program</strong><span>Three role-based sessions over 2 to 6 weeks</span><em>from $6,000</em></li>
+        </ul><a class="link" href={href('services', 'training')}>See training options <span class="arrow">→</span></a></div>
+    </div>
+    <div class="build"><span class="ic">+</span><p><b>Build support, by arrangement.</b> Once your roadmap is agreed, we can scope and deliver a first solution with you at a fixed quote, often alongside a trusted specialist partner. If that isn't the right fit, we'll help you choose a provider and stay on as your independent adviser.</p><a class="link" href={bookHref()}>Talk it through <span class="arrow">→</span></a></div>
+  </div></section>
+
+  <section class="work" id="work"><div class="in">
+    <div class="sec-head"><span class="eyebrow">Selected work</span><h2>Real workflows. Measurable results.</h2><p>Two recent engagements in regulated industries, where accuracy, privacy and governance matter.</p></div>
+    <Cases />
+  </div></section>
+
+  <section class="about" id="about"><div class="in">
+    <img class="portrait" src={asset('shaji-headshot.jpg')} alt="Shaji Obeidullah, founder of Vistalytics" width="421" height="421">
+    <div>
+      <span class="eyebrow">About</span>
+      <h2>Senior experience, without the big-firm overhead.</h2>
+      <p>Vistalytics was founded by Shaji Obeidullah, who has spent more than twenty years helping organisations use data and AI well to deliver business benefit, across financial services, insurance, aviation, retail and healthcare.</p>
+      <p>He has set up AI CoEs, led workflow uplift programs and trained hundreds of people to use AI safely. Vistalytics brings that experience to growing businesses, with fixed prices and a focus on results you can measure.</p>
+      <div class="creds"><span>AI strategy</span><span>AI governance</span><span>Workflow uplift</span><span>AI literacy</span><span>Regulated industries</span></div>
+      <a class="link" href={href('about')}>More about Vistalytics <span class="arrow">→</span></a>
+    </div>
+  </div></section>
+
+  <CallToAction heading="Not sure where AI fits in your business? That's the right place to start." body="Book a free 30-minute call. We'll talk through where your team's time goes and whether we're the right fit." />
+</Base>
