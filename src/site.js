@@ -4,7 +4,7 @@ export const SITE = {
   url: 'https://vistalytics.ai',
   email: 'shaji@vistalytics.ai',
   calendlyUrl: 'https://calendly.com/shaji-vistalytics/30min',
-  formEndpoint: '',                         // Formspree endpoint, e.g. 'https://formspree.io/f/abcdwxyz'. Blank = form opens an email instead.
+  formEndpoint: 'https://formspree.io/f/mwlogdrb',                       // Formspree endpoint, e.g. 'https://formspree.io/f/abcdwxyz'. Blank = form opens an email instead.
   linkedin: 'https://www.linkedin.com/in/shajiobeidullah/',
   abn: '14 979 529 454',
 };
