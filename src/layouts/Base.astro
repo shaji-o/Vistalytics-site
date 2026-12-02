@@ -1,7 +1,23 @@
 ---
 import '../styles/global.css';
-import { SITE, href, asset, bookHref } from '../site.js';
-const { title, description, current = '' } = Astro.props;
+import { SITE, href, asset, bookHref, preview } from '../site.js';
+const { title, description, current = '', noindex = false } = Astro.props;
+// Canonical URL: clean path on the live domain ("/services", not "/services.html").
+const cleanPath = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/';
+const canonical = new URL(cleanPath, SITE.url).href;
+const ogImage = new URL('/assets/og-image.png', SITE.url).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: SITE.name,
+  url: SITE.url,
+  logo: new URL('/assets/vistalytics-icon.svg', SITE.url).href,
+  image: ogImage,
+  email: SITE.email,
+  description: 'Data and AI advisory for small to medium businesses.',
+  founder: { '@type': 'Person', name: 'Shaji Obeidullah', sameAs: [SITE.linkedin] },
+  sameAs: [SITE.linkedin],
+};
 const nav = [
   { label: 'Services', url: href('services'), key: 'services' },
   { label: 'Our work', url: href('about', 'work'), key: 'work' },
@@ -16,15 +32,36 @@ const year = new Date().getFullYear();
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{title}</title>
   <meta name="description" content={description}>
+  {noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={canonical}>}
+  <meta property="og:site_name" content={SITE.name}>
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:type" content="website">
+  <meta property="og:url" content={canonical}>
+  <meta property="og:locale" content="en_AU">
+  <meta property="og:image" content={ogImage}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vistalytics. Practical AI for growing businesses.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={ogImage}>
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
   <meta name="theme-color" content="#13283d">
   <link rel="icon" type="image/png" sizes="32x32" href={asset('favicon-32.png')}>
   <link rel="apple-touch-icon" href={asset('apple-touch-icon-180.png')}>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Source+Sans+3:wght@400;500;600&family=Lato:wght@400;700&display=swap">
+  {!noindex && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  {!preview && (
+    <Fragment>
+      {/* Vercel Web Analytics: cookie-free page view counts. Turn it on in the Vercel project's Analytics tab. */}
+      <script is:inline>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+      <script is:inline defer src="/_vercel/insights/script.js"></script>
+    </Fragment>
+  )}
 </head>
 <body>
 <header class="nav" id="nav"><div class="in">

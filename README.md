@@ -10,7 +10,14 @@ Astro static site. Six pages: Home, Services, About, Contact, Privacy, Terms.
 - `email`: shaji@vistalytics.ai
 - `calendlyUrl`: Calendly event link, embedded on the Contact page
 - `linkedin`: LinkedIn profile URL
-- `formEndpoint`: optional Formspree or Web3Forms endpoint. Left blank, the enquiry form opens an email instead.
+- `formEndpoint`: Formspree endpoint (e.g. `https://formspree.io/f/abcdwxyz`). Left blank, the enquiry form opens an email instead.
+- `url`: the live domain, used for canonical links, the sitemap and social share tags.
+
+## SEO and analytics
+- `src/pages/sitemap.xml.js` builds `/sitemap.xml`. Add any new page to its list.
+- `public/robots.txt` points search engines to the sitemap.
+- `public/assets/og-image.png` (1200x630) is the image shown when a link is shared on LinkedIn, Slack, etc.
+- Vercel Web Analytics is loaded in `src/layouts/Base.astro`. Turn it on in the Vercel project's Analytics tab.
 
 ## Deploy to Vercel
 1. Push this folder to a GitHub repository.
