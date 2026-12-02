@@ -46,6 +46,8 @@ const calSrc = cal ? `${cal}${cal.includes('?') ? '&' : '?'}hide_gdpr_banner=1&p
       <p style="color:var(--soft);margin-top:14px">Not ready to pick a time? Send a note and Shaji will reply within one business day.</p>
     </div>
     <form class="form" id="enquiry" action={SITE.formEndpoint || undefined} method="post" data-email={SITE.email}>
+      <input type="hidden" name="_subject" value="New website enquiry">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <div class="row">
         <label>Name<input name="name" autocomplete="name" required></label>
         <label>Work email<input name="email" type="email" autocomplete="email" required></label>
@@ -79,14 +81,17 @@ const calSrc = cal ? `${cal}${cal.includes('?') ? '&' : '?'}hide_gdpr_banner=1&p
     const data = new FormData(form);
     const done = form.querySelector('.form-done');
     const endpoint = form.getAttribute('action');
+    const btn = form.querySelector('button[type="submit"]');
     if (endpoint) {
+      btn.disabled = true;
       try {
         const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-        if (res.ok) { form.reset(); done.style.display = 'block'; return; }
+        if (res.ok) { form.reset(); btn.disabled = false; done.style.display = 'block'; return; }
       } catch (err) { /* fall through to email */ }
+      btn.disabled = false;
     }
     // No form service set up yet: open an email with the details filled in.
-    const body = [...data.entries()].map(([k, v]) => `${k}: ${v}`).join('\n');
+    const body = [...data.entries()].filter(([k]) => !k.startsWith('_')).map(([k, v]) => `${k}: ${v}`).join('\n');
     window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(body)}`;
   });
 </script>
